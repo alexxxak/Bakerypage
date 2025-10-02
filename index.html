@@ -5,9 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MVC Bakeriet!</title>
     <style>
+        body {
+        background-color: black;
+        color: hotpink;
+        }
+
         .menuList{
             float: left;
             margin-right: 50px;
+        }
+        button {
+            margin-left: 10px;
+            background-color: hotpink;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: white;
+        }
+
+        .cart {
+            clear: both;
+            margin-top: 30px;
+            border-top: 2px solid hotpink;
+            padding-top: 20px;
         }
     </style>
 </head>
@@ -27,32 +53,81 @@
          (handlekurven kan gjerne synes hele tiden, trenger ikke "aktivere/synliggjøre den" med bestillingsknappen typ)
 
     */
+    // ---------- MODEL ----------
     const app = document.getElementById('app');
-    let cakeList = ['test1', 'test2'];
-    let sandwichList = [];
-    let coffeeList = [];
 
+    let cakeList = ['Sjokoladekake', 'Gulrotkake', 'Ostekake', 'Marsipankake', 'verdens beste', 'Suksessterte'];
+    let sandwichList = ['BLT', 'Ost & skinke', 'Avokado Toast', 'Bacon & Egg', 'Philly Cheesesteak'];
+    let coffeeList = ['Americano', 'Cortado', 'Sort kaffe', 'Latte Macchiato', 'Cappuccino', 'Espresso',];
 
+    let cart = [];  //Handlekurven
+
+    // ---------- VIEW ----------
     showView();
     function showView(){
         let html = `
-       <div class='menuList'> Kakemeny:  <br>
-        <ul>
-            ${makeCakeListHTML()}
+       <div class='menuList'>
+        <h2>Kakemeny</h2>
+        <ul>${makeMenuListHTML(cakeList, "cake")}</ul>
         </div>  
-        <div class='menuList'> Smørbrødmeny: </div>`
 
+        <div class='menuList'>
+            <h2>Smørbrødmeny</h2>
+            <ul>${makeMenuListHTML(sandwichList, "sandwich")}</ul>
+        </div>
+
+
+        <div class='menuList'>
+            <h2>Kaffemeny</h2>
+            <ul>${makeMenuListHTML(coffeeList, "coffee")}</ul>
+        </div>
+
+        <div class="cart">
+            <h2>Handlekurv</h2>
+            ${makeCartHTML()}
+        </div>
+        `;
         app.innerHTML = html;
     }
 
 
-    function makeCakeListHTML(){
+    function makeMenuListHTML(list, type){
         let html = ``;
-        for(let i = 0; i < cakeList.length; i++){
-            html += `<li> ${cakeList[i]} </li>`;
+        for(let i = 0; i < list.length; i++){
+            html += `<li> ${list[i]} 
+                <button onclick="orderItem('${type}', ${i})">Bestill</button>
+                </li>`;
         }
         return html;
+ }
+ function makeCartHTML() {
+        if (cart.length === 0) return "<p>Handlekurven er tom</p>";
+        
+        let html = "<ul>";
+        for (let i = 0; i < cart.length; i++) {
+            html += `<li>${cart[i]}
+                <button onclick="removeItem(${i})"Fjern</button>
+                </li>`;
+        }
+        html += "</ul>";
+        return html;
     }
+
+    // ---------- CONTROLLER ----------
+    function orderItem(type, index) {
+        if (type === "cake") cart.push(cakeList[index]);
+        if (type === "sandwich") cart.push(sandwichList[index]);
+        if (type === "coffee") cart.push(coffeeList[index]);
+        showView();
+    }
+
+    function removeItem(index){
+        cart.splice(index, 1);
+        showView();
+    }
+
+    showView();
+
 
 </script>    
 </body>
