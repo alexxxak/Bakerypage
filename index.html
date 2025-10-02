@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVC Bakeriet!</title>
+    <style>
+        .menuList{
+            float: left;
+            margin-right: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+<script>
+    /*
+      Her har jeg begynt å lage en hjemmeside for et bakeri i MVC... test litt ut hvordan koden fungerer, 
+      endre på ting og se hva som skjer:)
+      Her kommer oppgaven din videre:
+      1. Lag kode som viser en meny over kaker, sandwicher og kaffetyper man kan kjøpe på bakeriet.  
+         Følg MVC slavisk - se hvordan det er gjort med testkoden;)
+      2. Lag så hver ting på menyen har en knapp bak seg med "bestill" på
+      3. (vanskelig!) Når man trykker på "bestill" knappen skal dette lagres i en "handlekurv", 
+         og lag kode som gjør at handlekurven også vises på siden. 
+         (handlekurven kan gjerne synes hele tiden, trenger ikke "aktivere/synliggjøre den" med bestillingsknappen typ)
+
+    */
+    const app = document.getElementById('app');
+    let cakeList = ['test1', 'test2'];
+    let sandwichList = [];
+    let coffeeList = [];
+
+
+    showView();
+    function showView(){
+        let html = `
+       <div class='menuList'> Kakemeny:  <br>
+        <ul>
+            ${makeCakeListHTML()}
+        </div>  
+        <div class='menuList'> Smørbrødmeny: </div>`
+
+        app.innerHTML = html;
+    }
+
+
+    function makeCakeListHTML(){
+        let html = ``;
+        for(let i = 0; i < cakeList.length; i++){
+            html += `<li> ${cakeList[i]} </li>`;
+        }
+        return html;
+    }
+
+</script>    
+</body>
+</html>
