@@ -53,7 +53,7 @@
          (handlekurven kan gjerne synes hele tiden, trenger ikke "aktivere/synliggjøre den" med bestillingsknappen typ)
 
     */
-    // ---------- MODEL ----------
+    // ******** MODEL ********
     const app = document.getElementById('app');
 
     let cakeList = ['Sjokoladekake', 'Gulrotkake', 'Ostekake', 'Marsipankake', 'verdens beste', 'Suksessterte'];
@@ -62,7 +62,7 @@
 
     let cart = [];  //Handlekurven
 
-    // ---------- VIEW ----------
+    // ******** VIEW ********
     showView();
     function showView(){
         let html = `
@@ -113,7 +113,7 @@
         return html;
     }
 
-    // ---------- CONTROLLER ----------
+    // ******** CONTROLLER ********
     function orderItem(type, index) {
         if (type === "cake") cart.push(cakeList[index]);
         if (type === "sandwich") cart.push(sandwichList[index]);
