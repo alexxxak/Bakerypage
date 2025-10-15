@@ -45,20 +45,38 @@
       Her har jeg begynt å lage en hjemmeside for et bakeri i MVC... test litt ut hvordan koden fungerer, 
       endre på ting og se hva som skjer:)
       Her kommer oppgaven din videre:
-      1. Lag kode som viser en meny over kaker, sandwicher og kaffetyper man kan kjøpe på bakeriet.  
-         Følg MVC slavisk - se hvordan det er gjort med testkoden;)
-      2. Lag så hver ting på menyen har en knapp bak seg med "bestill" på
-      3. (vanskelig!) Når man trykker på "bestill" knappen skal dette lagres i en "handlekurv", 
-         og lag kode som gjør at handlekurven også vises på siden. 
-         (handlekurven kan gjerne synes hele tiden, trenger ikke "aktivere/synliggjøre den" med bestillingsknappen typ)
+      4. neste step på bakerypage vil være å la tingene du kan kjøpe være objekter
+        med navn, og en pris
+      5.få inn en totalsum på det du har lagt i handklekurven   
 
     */
+
     // ******** MODEL ********
     const app = document.getElementById('app');
 
-    let cakeList = ['Sjokoladekake', 'Gulrotkake', 'Ostekake', 'Marsipankake', 'verdens beste', 'Suksessterte'];
-    let sandwichList = ['BLT', 'Ost & skinke', 'Avokado Toast', 'Bacon & Egg', 'Philly Cheesesteak'];
-    let coffeeList = ['Americano', 'Cortado', 'Sort kaffe', 'Latte Macchiato', 'Cappuccino', 'Espresso',];
+    let cakeList = [
+        { name: 'Sjokoladekake' , price: 65},
+        { name: 'Gulrotkake',  price: 60},
+        { name: 'Ostekake',  price: 70},
+        { name: 'Marsipankake',  price: 80},
+        { name: 'verdens beste',  price: 55},
+        { name: 'Suksessterte' , price: 75},
+];
+    let sandwichList = [
+        { name: 'BLT' , price: 90},
+        { name: 'Ost & skinke' , price: 75},
+        { name: 'Avokado Toast' , price: 85},
+        { name:'Bacon & Egg' , price: 95},
+        { name:'Philly Cheesesteak' , price: 120},
+    ];
+    let coffeeList = [
+        { name: 'Americano' , price: 35},
+        { name: 'Cortado' , price: 40},
+        { name: 'Sort kaffe' , price: 30},
+        { name: 'Latte Macchiato' , price: 45},
+        { name: 'Cappuccino' , price: 45},
+        { name: 'Espresso' , price: 30},
+    ];
 
     let cart = [];  //Handlekurven
 
@@ -94,7 +112,7 @@
     function makeMenuListHTML(list, type){
         let html = ``;
         for(let i = 0; i < list.length; i++){
-            html += `<li> ${list[i]} 
+            html += `<li> ${list[i].name}  - ${list[i].price} kr
                 <button onclick="orderItem('${type}', ${i})">Bestill</button>
                 </li>`;
         }
@@ -103,13 +121,15 @@
  function makeCartHTML() {
         if (cart.length === 0) return "<p>Handlekurven er tom</p>";
         
+        let total = 0
         let html = "<ul>";
         for (let i = 0; i < cart.length; i++) {
-            html += `<li>${cart[i]}
+            total += cart[i].price;
+            html += `<li>${cart[i].name} - ${cart[i].price} kr
                 <button onclick="removeItem(${i})"Fjern</button>
                 </li>`;
         }
-        html += "</ul>";
+        html += `</ul><p><strong>Total: ${total} kr</strong></p>`;
         return html;
     }
 
